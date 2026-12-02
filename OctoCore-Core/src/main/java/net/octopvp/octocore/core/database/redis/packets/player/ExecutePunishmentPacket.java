@@ -258,7 +258,7 @@ public class ExecutePunishmentPacket extends RedisPacket {
                 Tasks.run(() -> {
                     Player player = Bukkit.getPlayer(uuid);
                     if (player != null) {
-                        player.kickBungee(new DisconnectReason(
+                        player.kickPlayer(new DisconnectReason(
                                 Lang.PUNISH_KICK_MESSAGE.getMsg(
                                         (temp ? Lang.TEMP : Lang.PERM),
                                         "BANNED",
@@ -279,7 +279,7 @@ public class ExecutePunishmentPacket extends RedisPacket {
                     Player player = Bukkit.getPlayer(uuid);
 
                     if (player != null) {
-                        player.kickBungee(
+                        player.kickPlayer(
                                 new DisconnectReason(
                                         Lang.PUNISH_KICK_MESSAGE.getMsg(
                                                 (temp ? Lang.TEMP : Lang.PERM),
@@ -300,7 +300,7 @@ public class ExecutePunishmentPacket extends RedisPacket {
                     Player player = Bukkit.getPlayer(uuid);
 
                     if (player != null) {
-                        player.kickBungee(CC.translate(reason));
+                        player.kickPlayer(CC.translate(reason));
                     }
                 });
             }

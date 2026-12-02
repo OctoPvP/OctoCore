@@ -17,7 +17,7 @@ import net.octopvp.octocore.core.objects.PlayerData;
 import net.octopvp.octocore.core.utils.Buttons;
 import net.octopvp.octocore.core.utils.item.WoolUtils;
 import net.octopvp.octocore.core.utils.msg.Lang;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;

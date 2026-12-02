@@ -1,7 +1,7 @@
 package net.octopvp.octocore.core.utils.runnable;
 
 import net.octopvp.octocore.common.util.Logger;
-import org.apache.commons.lang.exception.ExceptionUtils;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -886,7 +886,7 @@ public class Tasks<T> {
                     this.chain.errorHandler.accept(e, this.task);
                 } else {
                     logError("Tasks Exception on " + this.task.getClass().getName());
-                    logError(ExceptionUtils.getFullStackTrace(e));
+                    logError(ExceptionUtils.getStackTrace(e));
                 }
                 this.abort();
             } finally {

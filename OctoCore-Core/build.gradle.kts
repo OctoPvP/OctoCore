@@ -1,11 +1,12 @@
 plugins {
     id("net.octopvp.java-conventions")
-    id("io.freefair.lombok") version "8.12.2"
+    id("io.freefair.lombok") version "9.0.0"
 }
 
 description = "OctoCore Core"
 
 // We're using 1.8 to support 1.8.9 for the core, and so does the 1_8 module, but the 1_19 module uses java 17
+// 1.8 was moved to OctoCore-1.8 i guess
 // upgrade to 26.3 use at least java 25
 val targetJavaVersion = "25"
 val relocateBase = "net.octopvp.octocore.core.relocate."
@@ -25,11 +26,11 @@ dependencies {
     // instead of octospigot using spigots actual api
     //compileOnly(files("../libs/octospigot-api-1.21.10-R0.1-SNAPSHOT.jar"))
     
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    //compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     // compileOnly("org.spigotmc:spigot:1.21.11-R0.1-SNAPSHOT")
     // compileOnly(files("../lib/bukkitapi.jar"))
     // got octospigot to work, use local gradle package
-    compileOnly(":OctoSpigot-API")
+    compileOnly("net.octopvp.octospigot:octospigot-api:26.3-R0.1-SNAPSHOT")
     // compileOnly("net.octopvp:OctoSpigot-Server:1.8.8-R0.1-SNAPSHOT") // server is not needed because those are abstracted away into the version specific modules
 
     compileOnly("com.mojang:authlib:3.13.56")
@@ -49,6 +50,8 @@ dependencies {
 
     // -- Plugin Integrations (Soft Depends) --
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
+        exclude(group = "org.bukkit", module = "bukkit")
+        exclude(group = "org.spigotmc", module = "spigot-api")
         exclude(group = "org.yaml")
         exclude(group = "junit")
     }
@@ -62,8 +65,14 @@ dependencies {
     implementation("net.kyori:adventure-text-serializer-legacy:4.25.0")
     implementation("net.kyori:adventure-platform-bukkit:4.4.1")
 
-    implementation("com.github.cryptomorin:XSeries:9.3.1") { isTransitive = false }
+    implementation("com.github.cryptomorin:XSeries:14.0.0") { isTransitive = false }
     implementation("fr.mrmicky:fastboard:2.1.5")
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(targetJavaVersion.toInt()))
+    }
 }
 
 tasks {

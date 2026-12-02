@@ -71,7 +71,7 @@ public class ExecuteAltKickPacket extends RedisPacket {
             Player target = Bukkit.getPlayer(name);
             if (target != null) {
                 if (type.equalsIgnoreCase("BAN")) {
-                    target.kickBungee(
+                    target.kickPlayer(
                             new DisconnectReason(
                                     Lang.PUNISH_KICK_MESSAGE.getMsg(
                                             (!permanent ? Lang.TEMP : Lang.PERM),
@@ -84,7 +84,7 @@ public class ExecuteAltKickPacket extends RedisPacket {
                                             true)).toString()
                     );
                 } else if (type.equalsIgnoreCase("BLACKLIST")) {
-                    target.kickBungee(
+                    target.kickPlayer(
                             new DisconnectReason(
                                     Lang.PUNISH_KICK_MESSAGE.getMsg(
                                             (!permanent ? Lang.TEMP : Lang.PERM),

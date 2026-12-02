@@ -14,8 +14,10 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.PermissibleBase;
 import org.bukkit.permissions.ServerOperator;
 
+import java.lang.reflect.Field;
 import java.beans.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,6 +25,28 @@ import java.util.List;
 
 public class Debugger {
     private static final String PREFIX = ChatColor.YELLOW + "[DEBUG] " + ChatColor.RESET;
+    private static final Field PERM_FIELD;
+
+    static {
+        Field field = null;
+        try {
+            Class<?> craftHumanEntity = Class.forName("org.bukkit.craftbukkit.entity.CraftHumanEntity");
+            field = craftHumanEntity.getDeclaredField("perm");
+            field.setAccessible(true);
+        } catch (ReflectiveOperationException e) {
+            e.printStackTrace();
+        }
+        PERM_FIELD = field;
+    }
+
+    private PermissibleBase getPermissibleBase(Player player){
+        if (PERM_FIELD ==null) return null;
+        try {
+            return (PermissibleBase) PERM_FIELD.get(player);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     private final CommandSender sender;
 
@@ -132,7 +156,7 @@ public class Debugger {
     public void isPermissibleInjected() {
         if (sender instanceof Player) {
             Player player = (Player) sender;
-            boolean b = player.getPermissibleBase() instanceof OctoPermissible;
+            boolean b = getPermissibleBase(player) instanceof OctoPermissible;
             print(b);
         }
     }
