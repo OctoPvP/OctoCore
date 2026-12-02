@@ -6,7 +6,8 @@ plugins {
 description = "OctoCore Core"
 
 // We're using 1.8 to support 1.8.9 for the core, and so does the 1_8 module, but the 1_19 module uses java 17
-val targetJavaVersion = "21"
+// upgrade to 26.3 use at least java 25
+val targetJavaVersion = "25"
 val relocateBase = "net.octopvp.octocore.core.relocate."
 
 repositories {
@@ -22,12 +23,13 @@ dependencies {
     // -- Platform / Server API --
     // compileOnly("net.octopvp.octospigot:octospigot-api:1.21.11-R0.1-SNAPSHOT")
     // instead of octospigot using spigots actual api
-    compileOnly(files("../libs/octospigot-api-1.21.10-R0.1-SNAPSHOT.jar"))
+    //compileOnly(files("../libs/octospigot-api-1.21.10-R0.1-SNAPSHOT.jar"))
     
-    compileOnly("io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     // compileOnly("org.spigotmc:spigot:1.21.11-R0.1-SNAPSHOT")
     // compileOnly(files("../lib/bukkitapi.jar"))
-    // compileOnly(":OctoSpigot-API")
+    // got octospigot to work, use local gradle package
+    compileOnly(":OctoSpigot-API")
     // compileOnly("net.octopvp:OctoSpigot-Server:1.8.8-R0.1-SNAPSHOT") // server is not needed because those are abstracted away into the version specific modules
 
     compileOnly("com.mojang:authlib:3.13.56")

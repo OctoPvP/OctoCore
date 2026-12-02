@@ -16,7 +16,7 @@ repositories {
     }
 
     maven {
-        url = uri("https://papermc.io/repo/repository/maven-public/")
+        url = uri("https://repo.papermc.io/repository/maven-public/")
     }
 
     maven {
@@ -51,7 +51,7 @@ dependencies {
     implementation("io.sentry:sentry:5.6.0")
     implementation("com.google.guava:guava:31.1-jre")
     implementation("com.github.oshi:oshi-core:5.6.0")
-    implementation("com.github.SparklingComet:java-mojang-api:master-SNAPSHOT")
+    implementation("com.github.SparklingComet:java-mojang-api:592fabf3e2fb")
 }
 
 group = "net.octopvp"
